@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QCM San Andreas : gouvernement, lois et S.A.P.D.</title>
+<meta name="claude:search" content="Questionnaire à choix multiples sur l'organisation du gouvernement de San Andreas, le Code pénal, les vices de procédure, le règlement du S.A.P.D. et le règlement DOT/IRS d'un serveur de jeu de rôle. Le candidat choisit une réponse par question, puis obtient sa note, le détail par thème et la correction de ses erreurs. Ressemble à un examen d'entrée ou un test de recrutement en ligne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1320);--ink:light-dark(#111722,#e8edf5);--mut:light-dark(#566173,#9aa6b8);--band:light-dark(#0f2c52,#0a1c36);--bandink:#ffffff;--acc:light-dark(#c8102e,#ff4d5e);--line:light-dark(#d9dee6,#253247);--card:light-dark(#f4f6f9,#121c2d);--ok:light-dark(#1d7a3e,#4cc77a);--ko:light-dark(#c8102e,#ff6b78);--sel:light-dark(#e6edf7,#1a2b45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;margin:0}
+header{background:var(--band);color:var(--bandink);padding:28px 16px 30px;border-bottom:6px solid var(--acc)}
+.wrap{max-width:860px;margin:0 auto}
+header h1{font-size:clamp(28px,5vw,44px);font-weight:800}
+header p{margin:10px 0 0;color:#c9d5e6;max-width:62ch}
+.seal{display:flex;gap:14px;align-items:center;margin-bottom:14px;color:#c9d5e6;font-size:14px}
+.seal svg{flex:none}
+main{padding:24px 16px 60px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin:18px 0}
+.topics div{border-left:4px solid var(--band);background:var(--bg);padding:10px 12px;border-radius:6px;font-size:15px}
+:root[data-theme=dark] .topics div{border-left-color:#5b8ad0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .topics div{border-left-color:#5b8ad0}}
+.topics b{display:block}
+label.f{display:block;font-weight:600;margin:6px 0}
+select{font:inherit;font-size:16px;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.tm{font-family:Archivo,sans-serif;font-weight:800;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums;padding:2px 10px;border:1.5px solid var(--line);border-radius:8px}
+.tm.low{color:#fff;background:var(--acc);border-color:var(--acc)}
+input[type=text]{width:100%;max-width:420px;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+button{font:inherit;font-weight:600;min-height:44px;padding:10px 20px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.p{background:var(--acc);border-color:var(--acc);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 18px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .25s}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.tag{font-weight:600;color:var(--ink)}
+.q{font-size:clamp(20px,3vw,26px);margin:6px 0 18px;font-weight:600}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-weight:500;width:100%}
+.opt .l{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:700}
+.opt[aria-checked=true]{border-color:var(--acc);background:var(--sel)}
+.opt[aria-checked=true] .l{background:var(--acc);border-color:var(--acc);color:#fff}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.dots button{min-height:32px;width:32px;padding:0;font-size:12px;border-radius:8px}
+.dots button.d{background:var(--sel);border-color:var(--mut)}
+.dots button.c{outline:2px solid var(--acc)}
+.score{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:22px;align-items:center}
+@media(max-width:600px){.score{grid-template-columns:minmax(0,1fr)}}
+.big{font-family:Archivo,sans-serif;font-size:clamp(56px,12vw,92px);font-weight:800;line-height:1}
+.big small{font-size:.38em;color:var(--mut)}
+.verdict{font-size:22px;font-weight:700;font-family:Archivo,sans-serif}
+.sec{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:15px;margin:8px 0}
+.sec .bar{margin:0;height:12px}
+.sec .bar i.g{background:var(--ok)}
+.sec .bar i.m{background:#d08a00}
+.sec .bar i.b{background:var(--ko)}
+.sec b{text-align:right}
+.rev{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.rev li{border:1px solid var(--line);border-left:5px solid var(--ko);border-radius:10px;padding:14px 16px;background:var(--bg)}
+.rev li.ok{border-left-color:var(--ok)}
+.rev .qq{font-weight:600}
+.rev .a{font-size:15px;margin-top:6px}
+.rev .x{font-size:14px;color:var(--mut);margin-top:6px}
+.good{color:var(--ok);font-weight:600}.bad{color:var(--ko);font-weight:600}
+h2{font-size:clamp(22px,3.5vw,30px);margin:28px 0 12px}
+.small{font-size:14px;color:var(--mut)}
+.hide{display:none}
+#msg{font-size:14px;color:var(--ok);margin-left:6px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="seal"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><path d="M23 2 41 9v13c0 11-7.6 18.6-18 22C12.6 40.6 5 33 5 22V9z" fill="#c8102e" stroke="#fff" stroke-width="2"/><path d="m23 12 3.1 6.6 7.2.8-5.4 4.9 1.5 7.1L23 27.8l-6.4 3.6 1.5-7.1-5.4-4.9 7.2-.8z" fill="#fff"/></svg><span>État de San Andreas · Évaluation des connaissances</span></div>
+<h1>QCM : gouvernement, lois et S.A.P.D.</h1>
+<p>37 questions sur l'organisation du gouvernement, le Code pénal, les vices de procédure, le règlement du S.A.P.D. et le règlement DOT &amp; IRS. Une seule bonne réponse par question, 15 minutes au total. La note s'affiche à la fin.</p>
+</div></header>
+
+<main><div class="wrap">
+
+<section id="start" class="panel">
+<h3>Thèmes couverts</h3>
+<div class="topics" id="topics"></div>
+<form id="sf">
+<label class="f" for="nm">Nom du candidat (facultatif)</label>
+<input type="text" id="nm" autocomplete="off" placeholder="Prénom Nom"><div class="row"><button class="p" type="submit">Commencer le QCM</button><span class="small">Temps limite : 15 minutes. Le QCM se termine automatiquement à la fin du temps. Vous pouvez revenir sur une question avant de terminer.</span></div>
+</form>
+</section>
+
+<section id="quiz" class="panel hide">
+<div class="meta"><span class="tag" id="qsec"></span><span id="qnum"></span><span class="tm" id="tm" role="timer" aria-label="Temps restant">--:--</span></div>
+<div class="bar"><i id="prog"></i></div>
+<div class="q" id="qtxt"></div>
+<div class="opts" id="opts" role="radiogroup"></div>
+<div class="row">
+<button type="button" id="prev">Précédente</button>
+<button type="button" class="p" id="next">Suivante</button>
+<button type="button" id="fin" class="hide">Terminer et voir ma note</button>
+</div>
+<div class="dots" id="dots" aria-label="Aller à une question"></div>
+</section>
+
+<section id="res" class="hide">
+<div class="panel">
+<div class="score">
+<div class="big" id="note"></div>
+<div><div class="verdict" id="verd"></div><div id="vtxt"></div><div class="small" id="who"></div></div>
+</div>
+<h2>Résultat par thème</h2>
+<div id="secs"></div>
+<div class="row"><button type="button" class="p" id="again">Recommencer</button><button type="button" id="copy">Copier le résultat</button><span id="msg"></span></div>
+</div>
+<h2>Correction</h2>
+<div class="row" style="margin-top:0;margin-bottom:12px"><button type="button" id="onlyErr" aria-pressed="true">Erreurs seulement</button><button type="button" id="allQ" aria-pressed="false">Toutes les questions</button></div>
+<ul class="rev" id="rev"></ul>
+</section>
+
+</div></main>
+
+<script>
+{
+const S={
+gov:"Gouvernement",
+cp:"Code pénal",
+proc:"Procédure et droits",
+vice:"Vices de procédure",
+sapd:"Règlement S.A.P.D.",
+dot:"Règlement DOT & IRS"};
+const SD={gov:"Rôle du Gouverneur, du Cabinet et des 6 départements",cp:"Catégories d'infractions, peines, armes, stupéfiants",proc:"Arrestation, droits Miranda, garde à vue, mandats",vice:"Référentiel du DOJ : acquittements et réductions",sapd:"LSPD et BCSO : grades, radios, règlement interne",dot:"Fiscalité des entreprises, comptabilité, sanctions"};
+// [section, question, bonne réponse, [mauvaises], explication]
+const Q=[
+["gov","Quel département gère les finances publiques, le budget gouvernemental et la fiscalité ?","D.O.T (Department of Treasury)",["D.O.L (Department of Labor)","D.D.S (Department of Defense & State)","D.O.C (Department of Citizenship)"],"Le D.O.T s'occupe des finances publiques, du budget, de la fiscalité et de la stabilité économique."],
+["gov","Un citoyen a besoin d'un document officiel. Quel département est compétent ?","D.O.C (Department of Citizenship)",["H.H.S (Health & Human Services)","D.H.S (Homeland Security)","D.O.L (Department of Labor)"],"Le D.O.C gère les affaires administratives des citoyens, les documents officiels et les procédures civiles."],
+["gov","Qui assiste le Gouverneur et le Vice-Gouverneur dans la gestion quotidienne et coordonne les départements ?","Le Cabinet",["Le D.H.S","Le D.D.S","Le Department of Justice"],"Le Cabinet assiste le Gouverneur et le Vice-Gouverneur et coordonne les départements."],
+["gov","La prévention des menaces et la protection du territoire relèvent de :","D.H.S (Department of Homeland Security)",["D.D.S (Department of Defense & State)","D.O.T (Department of Treasury)","Le Cabinet"],"Le D.H.S est chargé de la sécurité intérieure, de la prévention des menaces et de la protection du territoire. Le D.D.S couvre la défense et les relations extérieures."],
+["gov","Quel département s'occupe des relations extérieures et de la défense ?","D.D.S (Department of Defense & State)",["D.H.S (Department of Homeland Security)","D.O.C (Department of Citizenship)","H.H.S (Health & Human Services)"],"Le D.D.S gère les affaires stratégiques, les relations extérieures, la défense et la sécurité institutionnelle."],
+["gov","La régulation des relations professionnelles et du marché du travail revient au :","D.O.L (Department of Labor)",["D.O.T (Department of Treasury)","H.H.S (Health & Human Services)","D.O.C (Department of Citizenship)"],"Le D.O.L gère le marché du travail et la régulation des relations professionnelles."],
+
+["cp","À quelle catégorie correspond un crime fédéral ?","Catégorie 4",["Catégorie 3","Catégorie 2","Ce n'est pas une catégorie, c'est une contravention aggravée"],"Art. 4.1 : catégorie 1 délits mineurs, 2 délits majeurs, 3 crimes, 4 crimes fédéraux. Les contraventions sont à part (amende seule)."],
+["cp","Qui peut appliquer les peines d'un dossier contenant une infraction de catégorie 4 ?","Uniquement un Juge, au tribunal",["Un OPJ","Le Procureur","Tout agent du S.A.P.D. gradé Sergent ou plus"],"Art. 4.7 : les catégories 1 à 3 peuvent être appliquées par un OPJ, un Procureur ou le Procureur général ; la catégorie 4 seulement par un Juge."],
+["cp","En dessous de quel âge une personne n'est-elle pas pénalement responsable ?","13 ans",["16 ans","18 ans","21 ans"],"Art. 2.7 : moins de 13 ans, pas de responsabilité pénale. De 13 à 17 ans, mineur. 18 ans, pleine responsabilité. 21 ans, majorité civile."],
+["cp","Pour un complice, comment la peine est-elle calculée par rapport à l'auteur ?","Prison réduite de moitié, nombre de TIG inchangé",["Prison et TIG réduits de moitié","Peine identique à celle de l'auteur","Amende seulement"],"Art. 2.4 : la durée de prison du complice est réduite de moitié, mais le nombre de TIG n'est pas réduit."],
+["cp","Peut-on utiliser la force létale pour protéger uniquement un bien ?","Non, jamais",["Oui, si le bien a une grande valeur","Oui, après un avertissement verbal","Oui, si c'est un véhicule"],"Art. 3.2 : la force létale n'est jamais autorisée pour protéger un bien seul."],
+["cp","À partir de quelle quantité la possession de stupéfiants est-elle sanctionnée ?","5 grammes ou 5 unités",["1 gramme ou 1 unité","10 grammes ou 10 unités","Dès le premier gramme pour les drogues dures"],"Art. 17.1 et 17.2 : moins de 5 g ou unités = usage personnel, pour les drogues douces comme dures. La consommation sur la voie publique reste interdite quelle que soit la quantité."],
+["cp","Une AK-47 est une arme de quelle catégorie ?","Catégorie D",["Catégorie B","Catégorie C","Catégorie E"],"Lexique : A armes blanches, B 9 mm et pétoire, C calibre .50, UZI, Tec-9, D AK-47, M4, Gusenberg, E explosifs et C4."],
+["cp","Quelles sont les limitations de vitesse ?","80 km/h en ville, 130 km/h sur autoroute",["50 km/h en ville, 110 km/h sur autoroute","70 km/h en ville, 120 km/h sur autoroute","90 km/h en ville, 150 km/h sur autoroute"],"Art. 16.1. Les services d'urgence en mission avec avertisseurs en sont exemptés."],
+["cp","Porter un gilet pare-balles pendant une infraction est :","Une circonstance aggravante",["Sans conséquence sur la peine","Une circonstance atténuante","Une infraction de catégorie 4 à part entière"],"Art. 4.3 et 17.12 : l'usage d'un gilet pare-balles pendant l'infraction est une circonstance aggravante."],
+
+["proc","Combien de temps au maximum peut durer une interpellation avant libération ou arrestation officielle ?","20 minutes",["10 minutes","30 minutes","1 heure"],"Art. 10.1 : l'interpellation ne peut pas dépasser 20 minutes."],
+["proc","Dans quel délai les droits Miranda doivent-ils être lus au plus tard ?","15 minutes après l'arrivée au poste",["5 minutes après l'interpellation","30 minutes après l'arrivée au poste","Avant le jugement seulement"],"Art. 10.2 et référentiel des vices : avant tout interrogatoire et au plus tard 15 minutes après l'arrivée au poste. Sinon : acquittement."],
+["proc","Parmi ces droits, lequel ne fait PAS partie des droits lus au suspect ?","Le droit de choisir l'agent qui l'interroge",["Le droit de garder le silence","Le droit à un avocat","Le droit à une assistance médicale, à de la nourriture et de l'eau"],"Les droits lus sont : garder le silence, avoir un avocat (commis d'office si besoin), assistance médicale, nourriture et eau."],
+["proc","Dans quel cas l'appel à un Procureur, un Juge ou un OPJ est-il obligatoire ?","Si la MED contient au moins un crime ou si le suspect demande un avocat",["Uniquement si le suspect a plus de 3 infractions","Uniquement pour les contraventions","Jamais, l'agent décide toujours seul"],"Art. 10.4 : sinon, pour les catégories 1 et 2, les agents peuvent appliquer eux-mêmes la peine de prison."],
+["proc","Qui délivre un mandat de descente ?","Exclusivement le Juge en Chef",["N'importe quel Juge","Le Gouverneur","Le Commandant du LSPD"],"Art. 12.10. Les mandats de perquisition et d'arrêt sont délivrés par un Juge (en urgence, Gouverneur ou Vice-Gouverneur)."],
+["proc","Combien d'agents faut-il, si possible, pour transporter un suspect ?","Au moins 2",["1 seul suffit toujours","Au moins 3","4, dont un gradé"],"Art. 10.7 : au moins 2 agents. Un seul en cas d'urgence ou de risque faible, à justifier."],
+
+["vice","Les agents n'ont pas attendu l'avocat demandé. Quels sont les délais légaux ?","5 minutes pour prendre la demande, 10 minutes pour se rendre sur place",["2 minutes et 5 minutes","10 minutes et 20 minutes","15 minutes au total"],"Référentiel, catégorie I : le non-respect de ce délai entraîne l'acquittement."],
+["vice","Des objets illégaux ont été saisis avant la lecture des droits. Conséquence ?","Réduction de peine de 30 %",["Acquittement","Réduction de peine de 75 %","Aucune conséquence"],"Référentiel, catégorie I : objets saisis avant lecture des droits = réduction de 30 %."],
+["vice","Un agent a refusé sans justification les soins médicaux demandés par le suspect. Conséquence ?","Réduction de peine de 50 %",["Réduction de peine de 25 %","Acquittement","Réduction de peine de 10 %"],"Même conséquence pour un refus de nourriture ou de boisson. La privation de sanitaires vaut 25 %."],
+["vice","Le nom du suspect est mal orthographié (lettres inversées) dans la MED. Conséquence ?","Acquittement",["Réduction de peine de 25 %","Aucune, c'est une erreur administrative","Réduction de peine de 50 %"],"Erreur d'identité majeure = acquittement. Les accents, majuscules et tirets ne comptent pas comme erreur."],
+["vice","Quelle photographie de casier est conforme ?","Un portrait, des cheveux jusqu'aux clavicules, sans effets personnels visibles",["Une photo en pied, de face","Une photo de face et de dos uniquement","N'importe quelle photo où le visage est reconnaissable"],"Photo non conforme ou effets personnels visibles = 25 % de réduction. Un individu tatoué doit être photographié de face, de dos et des deux profils."],
+["vice","Des objets illégaux n'ont pas été saisis avant l'entrée en salle de comparution. Conséquence ?","Réduction de peine de 75 %",["Réduction de peine de 25 %","Acquittement","Aucune conséquence si saisis après"],"Référentiel, catégorie VII : omission de saisie avant comparution = 75 %."],
+
+["sapd","Quelle fréquence est la radio commune LSPD x BCSO (de 00h00 à 19h00) ?","Tac 911",["Tac 1","Tac 915","Tac 60"],"Tac 911 est commune. Tac 912 à 914 : poursuite commune, Tac 915 : DOA, Tac 916 à 918 : SWAT."],
+["sapd","Quelle est la radio principale du BCSO ?","Tac 6",["Tac 1","Tac 60","Tac 10"],"BCSO : Tac 6 principale, Tac 7 à 9 poursuite, Tac 10 formation. LSPD Vespucci : Tac 1. LSPD Mission Row : Tac 60."],
+["sapd","Quel est le grade le plus élevé au BCSO ?","Sheriff",["Under Sheriff","Colonel","Commandant"],"Command Staff du BCSO : Sheriff, Under Sheriff, Assistant Sheriff, Division Chief. Commandant est le plus haut grade du LSPD."],
+["sapd","Que faut-il pour que deux rookies du LSPD patrouillent ensemble ?","Avoir le B1 et le FL, faire la demande et obtenir l'accord du Commandement ou de l'État-Major",["Rien, c'est libre","Être accompagnés d'un Sergent","C'est strictement interdit"],"Règlement interne LSPD, art. 5."],
+["sapd","Au LSPD, le service en civil est :","Strictement interdit, sanction pouvant aller jusqu'au licenciement",["Autorisé pour tous après 21h","Autorisé avec l'accord d'un Officier III","Toléré en patrouille de nuit"],"Règlement interne LSPD, art. 4. Seuls les véhicules banalisés sont réservés au Commandant, à l'État-Major, au DOA et au SWAT."],
+["sapd","Au BCSO, quelle présence minimum est exigée des Juniors ?","5 jours sur 7",["3 jours sur 7","4 jours sur 7","7 jours sur 7"],"BCSO, art. 18 : 5 jours sur 7 pour les Juniors, 4 jours par semaine à partir de Deputy-Sheriff I."],
+
+["dot","Quel est le taux de taxation des entreprises de Farm ?","20 %",["12 %","15 %","18 %"],"Événementiel et Restauration 12 %, LTD et Entreprise privée 15 %, Concessionnaire et Mécano 18 %, Farms 20 %."],
+["dot","Avant quand une entreprise classique doit-elle envoyer sa comptabilité au DOT ?","Le samedi avant 18h",["Le dimanche avant 18h","Le vendredi avant 20h","Le lundi avant midi"],"Entreprises classiques : samedi avant 18h. Entreprises de Farm : dimanche avant 18h."],
+["dot","Quelle sanction en cas de tentative de fraude fiscale ?","Pénalité de 75 % du FISC, en plus du paiement du FISC, et enquête de l'IRS transmise au DOJ",["Un simple avertissement","Fermeture immédiate de l'entreprise","Pénalité de 25 % du FISC"],"Règlement DOT & IRS, section 2, article 2."],
+["dot","Au bout de combien de comptabilités non faites d'affilée l'entreprise est-elle fermée ?","4",["2","3","6"],"Section 2, article 3.3. Au-delà de 2 semaines de retard, pénalité de 500 000 $ par jour."]
+];
+const L="ABCD";
+const $=id=>document.getElementById(id);
+let order=[],ans=[],cur=0;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const counts={};Q.forEach(q=>counts[q[0]]=(counts[q[0]]||0)+1);
+$("topics").innerHTML=Object.keys(S).map(k=>`<div><b>${S[k]} (${counts[k]})</b>${SD[k]}</div>`).join("");
+
+function build(){
+  // garde l'ordre des thèmes, mélange questions dans chaque thème et les réponses
+  order=[];
+  Object.keys(S).forEach(k=>{shuf(Q.map((q,i)=>i).filter(i=>Q[i][0]===k)).forEach(i=>order.push({i,opts:shuf([Q[i][2],...Q[i][3]])}))});
+  ans=order.map(()=>null);cur=0;
+}
+function show(){
+  const o=order[cur],q=Q[o.i];
+  $("qsec").textContent=S[q[0]];
+  $("qnum").textContent=`Question ${cur+1} sur ${order.length}`;
+  $("prog").style.width=(ans.filter(a=>a!==null).length/order.length*100)+"%";
+  $("qtxt").textContent=q[1];
+  $("opts").innerHTML=o.opts.map((t,k)=>`<button type="button" class="opt" role="radio" aria-checked="${ans[cur]===k}" data-k="${k}"><span class="l">${L[k]}</span><span>${esc(t)}</span></button>`).join("");
+  $("prev").disabled=cur===0;
+  const last=cur===order.length-1;
+  $("next").classList.toggle("hide",last);
+  $("fin").classList.toggle("hide",!last&&ans.some(a=>a===null));
+  $("fin").classList.toggle("p",last||ans.every(a=>a!==null));
+  $("dots").innerHTML=order.map((_,k)=>`<button type="button" class="${ans[k]!==null?"d":""} ${k===cur?"c":""}" data-g="${k}" aria-label="Question ${k+1}">${k+1}</button>`).join("");
+}
+$("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;ans[cur]=+b.dataset.k;show();
+  if(cur<order.length-1)setTimeout(()=>{cur++;show()},220)});
+$("dots").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;cur=+b.dataset.g;show()});
+$("prev").onclick=()=>{if(cur>0){cur--;show()}};
+$("next").onclick=()=>{if(cur<order.length-1){cur++;show()}};
+document.addEventListener("keydown",e=>{
+  if($("quiz").classList.contains("hide")||e.target.tagName==="INPUT")return;
+  const k="abcd1234".indexOf(e.key.toLowerCase());
+  if(k>-1){ans[cur]=k%4;show();}
+  else if(e.key==="ArrowRight")$("next").click();
+  else if(e.key==="ArrowLeft")$("prev").click();
+});
+let t0=0,lim=0,tick=null,timeUp=false;
+const mmss=s=>`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+const used=()=>Math.min(Math.floor((Date.now()-t0)/1000),lim||Infinity);
+function upd(){
+  const u=used(),left=lim?lim-u:u;
+  $("tm").textContent=(lim?"":"⏱ ")+mmss(lim?Math.max(left,0):u);
+  $("tm").classList.toggle("low",lim>0&&left<=60);
+  if(lim&&left<=0){timeUp=true;finish()}
+}
+$("sf").addEventListener("submit",e=>{e.preventDefault();lim=15*60;t0=Date.now();timeUp=false;clearInterval(tick);tick=setInterval(upd,250);upd();build();$("start").classList.add("hide");$("quiz").classList.remove("hide");show();scrollTo(0,0)});
+
+let res=null,errOnly=true;
+$("fin").onclick=()=>{
+  const miss=ans.filter(a=>a===null).length;
+  if(miss&&!$("fin").dataset.sure){$("fin").dataset.sure=1;$("fin").textContent=`${miss} sans réponse : terminer quand même ?`;return}
+  finish();
+};
+function finish(){
+  clearInterval(tick);
+  const per={};let ok=0;
+  const rows=order.map((o,k)=>{const q=Q[o.i];const good=ans[k]!==null&&o.opts[ans[k]]===q[2];if(good)ok++;
+    per[q[0]]=per[q[0]]||[0,0];per[q[0]][1]++;if(good)per[q[0]][0]++;
+    return{q,good,given:ans[k]===null?null:o.opts[ans[k]],n:k+1}});
+  const n=order.length,pct=ok/n,sur20=Math.round(pct*200)/10;
+  const v=pct>=.8?["Très bonne maîtrise","Le candidat connaît bien les textes et l'organisation."]:pct>=.6?["Bonne base","Les fondamentaux sont acquis, quelques points à revoir."]:pct>=.4?["Base fragile","Des notions sont connues mais plusieurs thèmes sont à retravailler."]:["Insuffisant","Une relecture complète du wiki et des documents est nécessaire."];
+  res={ok,n,sur20,v,per,name:$("nm").value.trim(),time:mmss(used()),lim,timeUp};
+  $("note").innerHTML=`${String(sur20).replace(".",",")}<small> / 20</small>`;
+  $("verd").textContent=v[0];$("verd").style.color=pct>=.6?"var(--ok)":"var(--ko)";
+  $("vtxt").textContent=`${ok} bonnes réponses sur ${n} (${Math.round(pct*100)} %). ${v[1]}`;
+  $("who").textContent=(res.name?`Candidat : ${res.name} · `:"")+`Temps : ${res.time}`+(lim?` sur ${mmss(lim)}`:"")+(timeUp?" · Temps écoulé, QCM terminé automatiquement":"");
+  $("secs").innerHTML=Object.keys(S).map(k=>{const [a,b]=per[k]||[0,0];const p=b?a/b:0;const c=p>=.8?"g":p>=.5?"m":"b";
+    return`<div class="sec"><span>${S[k]}</span><div class="bar"><i class="${c}" style="width:${p*100}%"></i></div><b>${a}/${b}</b></div>`}).join("");
+  res.rows=rows;renderRev();
+  $("quiz").classList.add("hide");$("res").classList.remove("hide");scrollTo(0,0);
+}
+function renderRev(){
+  const list=res.rows.filter(r=>!errOnly||!r.good);
+  $("rev").innerHTML=list.length?list.map(r=>`<li class="${r.good?"ok":""}"><div class="small">${S[r.q[0]]} · Question ${r.n}</div><div class="qq">${esc(r.q[1])}</div>
+  <div class="a">${r.good?`<span class="good">Bonne réponse :</span> ${esc(r.q[2])}`:`<span class="bad">Votre réponse :</span> ${r.given===null?"aucune":esc(r.given)}<br><span class="good">Bonne réponse :</span> ${esc(r.q[2])}`}</div>
+  <div class="x">${esc(r.q[4])}</div></li>`).join(""):`<li class="ok">Aucune erreur. Sans faute.</li>`;
+  $("onlyErr").setAttribute("aria-pressed",errOnly);$("allQ").setAttribute("aria-pressed",!errOnly);
+  $("onlyErr").classList.toggle("p",errOnly);$("allQ").classList.toggle("p",!errOnly);
+}
+$("onlyErr").onclick=()=>{errOnly=true;renderRev()};
+$("allQ").onclick=()=>{errOnly=false;renderRev()};
+$("again").onclick=()=>{$("res").classList.add("hide");$("start").classList.remove("hide");delete $("fin").dataset.sure;$("fin").textContent="Terminer et voir ma note";scrollTo(0,0)};
+$("copy").onclick=async()=>{
+  const t=`QCM San Andreas${res.name?" · "+res.name:""}\nNote : ${String(res.sur20).replace(".",",")}/20 (${res.ok}/${res.n}) · ${res.v[0]}\nTemps : ${res.time}${res.lim?" / "+mmss(res.lim):""}${res.timeUp?" (temps écoulé)":""}\n`+Object.keys(S).map(k=>`- ${S[k]} : ${(res.per[k]||[0,0]).join("/")}`).join("\n");
+  try{await navigator.clipboard.writeText(t);$("msg").textContent="Copié."}catch(e){$("msg").textContent="Copie refusée par le navigateur."}
+};
+}
+</script>
+</body>
+</html>
